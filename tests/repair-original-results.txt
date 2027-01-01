@@ -1,0 +1,8 @@
+PASS syntax, command isolation, wrong active path, units and base rejected
+PASS survey translation, crossing geometry, small sample, arc deviation and major sweep gates
+PASS proposal list, protected and associative exclusions, shared and scaled definition exclusion
+PASS partial private replay on 1685 direct records: six removals, one chord
+Modeled XY after, mm: [301718.666, 148805.053]
+Modeled chord deviation, mm: 1.693154912753836e-05
+PASS mocked non-overwrite, copy before erase, point removal and arc replacement endpoints
+PASS mocked host decline and confirm, new host before repath, reload then finish

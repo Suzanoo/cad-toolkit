@@ -1,0 +1,14 @@
+PASS parse, command namespace, deletion site, DCL key wiring
+PASS two placements, nested rotation/mirror/base/scale, Z outlier, xref, hidden/locked, metadata and owner gates
+PASS simulated decline, identity, units, restore, incomplete scan and one confirmed erase; Z span 10001 -> 1, retained hosts unchanged
+PASS simulated temporary reveal, reverse restore and save interlock on failed restore
+PASS strict list adapter, empty model, six empty searches, zero hidden hits, stale index and reset
+PASS fixture simulation 19 -> 18, four hidden/locked, Locate/Reveal/reopen, last result erased, save copy only; spans 10001/8001/500 -> 204/18/0
+PASS nested owner navigation, explicit whole placement erase, other placement and shared child preserved
+PASS simulated Xref placement: reject decline, invalid, stale, locked, metadata and missing bounds; erase one, sibling and definition retained
+PARTIAL reference replay using decoded point fields, no native bounding boxes
+Model 302 occurrences 701 nested 399 Xrefs 2 max depth 3
+Reference hidden/locked rows per decoded flags: 0
+PASS two modeled resolved placement candidates with injected bounds (not native evidence)
+Previous runtime strict list violation reproduced: zero hidden hits
+Previous runtime strict list violation reproduced: post-erase

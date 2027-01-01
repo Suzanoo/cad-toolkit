@@ -1,0 +1,14 @@
+PASS syntax, command isolation, wrong active path, units and base rejected
+PASS survey translation, crossing geometry, small sample, arc deviation and major sweep gates
+PASS DXF flag and metadata tests: ordinary extension data allowed, unknown/linked/locked/custom held
+PASS proposal list, protected and associative exclusions, shared and scaled definition exclusion
+PASS second fence, unmatched moderate hatch held, interior copy retained, translated survey fixture
+PASS partial private replay on 1685 direct records: eight removals, one chord
+Modeled XY after, mm: [301718.666, 124490.506]
+Modeled chord deviation, mm: 1.693154912753836e-05
+PASS modeled prior partial output: five hatch proposals; retained model: no additional proposals
+PASS mocked non-overwrite, copy before erase, point removal and arc replacement endpoints
+PASS native erase branch simulated, readback and counter
+PASS mocked host decline and confirm, new host before repath, reload then finish
+PASS no session dependency, cancelled/same/self/shared path guards, audit opt-in
+PASS hatch pre-erase revalidation: changed box, associative or locked

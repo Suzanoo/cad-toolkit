@@ -51,3 +51,21 @@ Coordinate data is stored as AutoCAD XData using:
 
 ```text
 SURVEY_NE_DATA
+
+## DWG Cleanup and Revit Preparation
+
+- **CADCLEAN** - Inspect, reveal, locate and selectively remove unwanted drawing objects.
+- **CADREPAIR** - Targeted extents repair and geometry correction on a separate DWG copy.
+- **CADRELINK** - Optional Xref replacement helper; native XREF management is preferred.
+
+Load the relevant LSP using APPLOAD and run its command.
+
+Documentation:
+
+- [CADCLEAN Guide](docs/CADCLEAN.md)
+- [CADREPAIR Guide](docs/REPAIR.md)
+- [Geometry Coverage and Revit Preparation](docs/CAD-Toolkit-MS2-Correction-Report.md)
+- [Acceptance Status](docs/STATUS.md)
+- [Documentation Index](docs/README.md)
+
+MS-1 and MS-2 have passed PO native usage acceptance within the documented boundaries.
