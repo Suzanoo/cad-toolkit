@@ -8,7 +8,7 @@ import sexpdata as sx
 src=(Path(__file__).resolve().parents[1]/'CADREPAIR.lsp').read_text()
 forms=sx.loads('('+src+')',nil=None)
 defs={str(f[1]):f for f in forms if str(f[0])=='defun'}
-assert len(defs)==42
+assert len(defs)==47
 assert {n for n in defs if n.startswith('c:')}=={'c:CADREPAIR','c:CADRELINK'}
 assert src.count('(vla-delete ')==1 and src.count('(vla-save ')==1
 env={'nil':None,'T':True,':vlax-true':-1,':vlax-false':0}
@@ -99,7 +99,11 @@ for k in 'xyz':ops['vla-get-'+k+'scalefactor']=lambda o,k=k:o.get(k+'Scale',1)
 env.update({'cr:doc':'copy','cr:copy':'copy','cr:source':'source','cr:base':[0,0,0]})
 settings={'DWGPREFIX':'','DWGNAME':'copy','INSUNITS':4,'INSBASE':[0,0,0]}
 def fail():raise ValueError('stopped')
+ops.update({'type':lambda v:sx.Symbol('INT' if type(v) is int else 'OTHER'),
+            'eq':op.eq,'1-':lambda v:v-1,'itoa':str,'rtos':lambda x,m,n:f'{x:.{n}f}',
+            'vla-get-units':lambda b:b.get('units',4)})
 ops['exit']=fail
+call('cr:detect')
 call('cr:guard')
 for key,val in [('DWGNAME','source'),('INSUNITS',1),('INSBASE',[0,1,2])]:
     orig=settings[key];settings[key]=val
@@ -255,3 +259,85 @@ for invalid in ['changed','linked','locked']:
     else:raise AssertionError('invalid hatch reached erase')
     assert 'stale' in objects
 print('PASS hatch pre-erase revalidation: changed box, associative or locked')
+# MS-2A. Exercise production forms in the same adapter. Physical oracle in mm.
+from copy import deepcopy
+def close(a,b,tol):
+    if isinstance(a,list) and isinstance(b,list):
+        return len(a)==len(b) and all(close(x,y,tol) for x,y in zip(a,b))
+    return abs(a-b)<=tol if isinstance(a,(int,float)) and isinstance(b,(int,float)) else a==b
+ops['equal']=lambda a,b,tol=0:close(a,b,tol)
+def rejected(fn,*args):
+    try:call(fn,*args)
+    except ValueError:return
+    raise AssertionError(fn+' did not stop')
+assert not re.search(r'\((setvar|vla-scaleentity|vla-put-units)\b',src,re.I)
+for invalid in [None,0,-1,25,999,4.5,'6']:
+    settings['INSUNITS']=invalid
+    rejected('cr:detect')
+print('PASS no unit write/scale, reject missing, unitless, unknown and malformed codes')
+survey=1200000/3937
+factors=[25.4,304.8,1609344,1,10,1000,1e6,25.4/1e6,25.4/1000,914.4,
+         1e-7,1e-6,.001,100,10000,100000,1e12,149597870700000,299792458*31557600*1000,
+         149597870700000*648000/math.pi,survey,survey/12,survey*3,survey*5280]
+shared=False
+ops['vla-get-isxref']=lambda b:0
+ops['vlax-ename->vla-object']=lambda h:objects[h]
+for code,factor in enumerate(factors,1):
+    settings.update(INSUNITS=code,INSBASE=[12345/factor,-45678/factor,0],DWGNAME='copy')
+    env.update({'cr:doc':'copy','cr:copy':'copy','cr:base':settings['INSBASE'][:],'cr:source':'src.dwg'})
+    call('cr:detect')
+    assert math.isclose(env['cr:factor'],factor,rel_tol=1e-14)
+    def du(x):return x/factor
+    assert call('cr:span',[[du(-300),0,0],[du(700),du(2000),du(25)]])=='1000.0 x 2000.0 x 25.00 mm'
+    for fn,dist in [('cr:band',150000),('cr:core',5000)]:
+        band=call(fn,[0]*120)
+        for d in [dist-0.01,dist+0.01]:
+            assert bool(call('cr:outside',du(d),du(d+1),band))==(d>dist)
+    for r,c,delta,ok in [(15999999,1,0,False),(16000001,.099,0,False),(16000001,.101,0,True),
+                         (28e9,1962.6,0,True),(28e9,1962.6,.011,False),(28e9,16000,0,False)]:
+        assert bool(call('cr:line-ok',du(r),du(c),du(c+delta)))==ok
+    def boxat(x,y,w):return [[du(9e6+x),du(y-8e6),0],[du(9e6+x+w),du(y+50-8e6),0]]
+    rows=[[str(i),'AcDbLine',boxat(i*10,i*100,1),'A'] for i in range(300)]
+    objects={};arcs=[];blocks={'test':[arc('curve',du(28e9),du(1962.6))]}
+    for h,y,w in [('outer',350000,10),('similar',51000,10.09),('odd',52000,10.25),('inside',15000,10)]:
+        rows.append([h,'AcDbHatch',boxat(0,y,w),'A']);objects[h]={}
+    rows.extend([['pt','AcDbPoint',boxat(0,-400000,0),'P'],['ref','AcDbBlockReference',boxat(0,5,10),'B']])
+    objects.update(pt={},ref={'name':'test'})
+    before=deepcopy(rows)
+    hits=plan(rows)
+    assert ids(hits)=={'outer','similar','pt','curve'},(code,ids(hits))
+    assert before==rows and '0.0000172 mm' in call('cr:label',next(x for x in hits if x[0]=='curve'))
+    assert '9000000.0, -7650000.0' in call('cr:label',next(x for x in hits if x[0]=='outer'))
+    objects['ref']['yScale']=2
+    assert 'curve' not in ids(plan(rows))
+    call('cr:guard')
+    settings['INSUNITS']=4 if code!=4 else 6
+    events.clear();rejected('cr:guard');rejected('cr:saveas','_REPAIRED');assert not events
+    settings['INSUNITS']=code
+    call('cr:saveas','_REPAIRED')
+    objects['curve']=blocks['test'][0]
+    call('cr:apply',['curve','LINE','A',None,call('cr:arc-data',objects['curve'])])
+    assert objects['ln']['b']==[du(1962.6),0,0] and settings['INSBASE']==env['cr:base']
+    assert settings['INSUNITS']==code
+    pose=[[10,0,0,0],[41,1],[50,0]]
+    assert call('cr:same-pose',pose,deepcopy(pose))
+    assert not call('cr:same-pose',pose,[[10,du(1e-6),0,0],*pose[1:]])
+    assert not call('cr:same-pose',pose,[pose[0],[41,1],[50,.001]])
+print('PASS 24 unit codes: fences, sag/chord, dimensions, survey translation, unit-scale block, native-coordinate line, copy guards and pose')
+objects={'host':{'name':'REF','kind':'AcDbBlockReference','handle':'host'}}
+ops['vla-get-isxref']=lambda b:-1
+shared=False
+for start,end in [(4,4),(4,6),(0,4)]:
+    blocks={'REF':{'name':'REF','path':'old.dwg','units':start}}
+    ops['vla-reload']=lambda b:b.update(units=end)
+    settings.update(INSUNITS=6,DWGNAME='host.dwg')
+    env.update({'cr:doc':'host.dwg','cr:source':'host.dwg'})
+    call('cr:detect');events.clear()
+    if start==end:
+        call('cr:host-job')
+        assert events[-1][0]=='finish'
+    else:
+        rejected('cr:host-job')
+        assert not any(x[0]=='finish' for x in events)
+        if not start:assert not events
+print('PASS metre host with mm Xref, reject changed reference units before final save and unknown units before copy')

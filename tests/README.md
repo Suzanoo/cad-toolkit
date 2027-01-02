@@ -24,3 +24,7 @@ In a disposable blank unnamed metric drawing, APPLOAD [NativeFixture.lsp](Native
 Work entirely outside the repository. Copy [decode.mjs](decode.mjs) to a private scratch root and place a copy of the toolkit under package/ there. From that scratch root use Node with `npm install --ignore-scripts @mlightcad/libredwg-web@0.10.5`, then `node decode.mjs "input.dwg"` on an authorized local copy. The decoder creates private-db.json exclusively. Run `python package/tests/check.py private-db.json`. Incomplete decoding and absent external references limit coverage.
 
 The repair adapter accepts its own prepared input via `python package/tests/repair.py private-replay.json`. The decoder output is not that input. Keep drawings, decoded geometry, screenshots, logs and paths out of Git and submissions. Ignore patterns are a backstop only.
+
+## MS-2A
+
+The normal repair.py run includes 24 physical representations, rejection and copy guards, scaled block exclusions, and mocked mixed-unit Xref reload. Keep Python assertions enabled. For the optional authorized metre fixture only, run `python package/tests/reference_units.py private-db.json` from private scratch after decoding as above. It checks header and numeric ARC gates only. Native box availability, object eligibility, reload and file preservation require the host. See [calculation rules](../docs/UNITS.md).

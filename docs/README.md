@@ -11,6 +11,8 @@
 
 ## สถานะและการตรวจสอบ
 
+- [หน่วยและเกณฑ์คำนวณของ CADREPAIR / CADRELINK](UNITS.md)
+
 - [ผลรับงานและข้อจำกัดปัจจุบัน](STATUS.md) ใช้หน้านี้เมื่อสถานะในรายงานเก่าแตกต่างกัน
 - [Engineering Contract และ Work Compact](ENGINEERING.md) ยังเป็นข้อเสนอ
 - [วิธีตรวจและหลักฐาน](../tests/README.md) · [รายการทดสอบ MS-1 ใน AutoCAD](NATIVE.md)
