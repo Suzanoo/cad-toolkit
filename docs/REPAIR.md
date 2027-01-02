@@ -1,16 +1,28 @@
-# CADREPAIR | MS-2 Correction | Windows AutoCAD 2026
+# แก้ขอบเขต DWG และปรับ Xref ก่อนเข้า Revit
 
-1. เปิด Xref_L1.dwg ต้นฉบับที่บันทึกแล้วใน Model หน่วย mm โหลด CADREPAIR.lsp ผ่าน APPLOAD แล้วพิมพ์ CADREPAIR ตรวจชื่อหน้าต่าง MS2 Correction
-2. ตรวจรายการก่อนกด Repair copy ครั้งเดียว โปรแกรมเลือกไว้ล่วงหน้า ใช้ Ctrl + คลิกเพื่อเก็บสิ่งที่จำเป็น คำว่า satellite หมายถึง HATCH ที่อยู่นอกกลุ่มหลักและมีกล่องขนาดใกล้เคียงกันในเลเยอร์เดียวกัน ไม่ได้หมายความว่าเป็นวัตถุเสียเสมอไป คง AUDIT/PURGE ไว้ที่ปิดตามค่าเริ่มต้น
-3. รอข้อความ Saved และดู F2 เปิดสำเนา _REPAIRED.dwg ที่ระบุในข้อความ หากชื่อซ้ำจะมีเลขต่อท้าย ให้ใช้ชื่อที่เพิ่งได้ ตรวจขนาดและปิดสำเนา ใช้ XREF ในสำเนาแบบหลัก เลือก Xref ที่ต้องการ เปลี่ยน Path เป็นไฟล์ใหม่แล้ว Reload และ Save
-4. Link CAD แบบหลักที่อัปเดตแล้วใน Revit คงหน่วย mm ตำแหน่งและมุมมองเดิม ตรวจสามบริเวณที่วงไว้ รวมทั้งเส้นกริด แนวอาคาร และระยะที่ทราบค่า
+ใช้ AutoCAD รุ่นเต็มบน Windows โหลด [CADREPAIR.lsp](../CADREPAIR.lsp) ด้วย APPLOAD ในแบบที่กำลังทำงาน ทั้งสองคำสั่งต้องใช้ไฟล์ในเครื่องที่บันทึกแล้ว เปิดแท็บ Model หน่วยมิลลิเมตร (INSUNITS = 4) ปิด Block Editor และ REFEDIT ก่อนเริ่ม โปรแกรมไม่แปลงหน่วย
 
-ทางเลือกสำหรับแบบหลักที่มี Xref วางครั้งเดียว เปิดต้นฉบับ Host โหลด LSP ในเอกสารนั้น แล้วใช้ CADRELINK คลิก Xref ใน Model เลือก DWG ใหม่ ตรวจชื่อทั้งคู่แล้วตอบ Yes โปรแกรมสร้าง _REVIT.dwg และชี้ไปยัง Path แบบเต็ม ห้ามย้ายไฟล์โดยไม่ตรวจ Path ไม่ต้องใช้คำสั่งนี้ถ้าใช้ XREF แล้ว
+## 1. ซ่อมไฟล์ที่มีวัตถุเกินขอบเขต
 
-## Native acceptance
+ถ้าแบบหลัก (Host) แสดงปัญหาเพราะไฟล์อ้างอิง ให้เปิดไฟล์อ้างอิง (Source) นั้นก่อน หากปัญหาอยู่ในแบบหลักเอง ให้ซ่อมแบบหลักได้เลย หากยังไม่ทราบตำแหน่ง ใช้ [CADCLEAN](CADCLEAN.md) เพื่อช่วยตรวจ
 
-One end-to-end run is sufficient. The original source is preferred. From the original, expect up to five hatch removals, three low points and one converted arc if native eligibility agrees. On a previously repaired source, only the five hatches may remain. Selection and native flags take precedence. No mandatory count or target size. The dialog estimates removal only. F2 shows proposals, held items, applied handles, measured spans and remaining candidates. Missing bounds reduce coverage.
+1. เรียก `CADREPAIR` อ่านรายการที่เสนอ **รายการถูกเลือกไว้ล่วงหน้า** ใช้ Ctrl + คลิกเอารายการที่ต้องการเก็บออกจากการเลือก หรือ Cancel เพื่อกลับไปตรวจแบบ
+2. **REMOVE** ลบวัตถุที่เลือก เช่น จุดไกลหรือ HATCH นอกกลุ่ม คำว่า satellite หมายถึง HATCH ขนาดกรอบใกล้เคียงกันนอกกลุ่มหลักบนเลเยอร์เดียวกัน ซึ่งอาจเป็นงานที่ต้องเก็บ **ARC → LINE** แทนส่วนโค้งด้วยเส้นตรงเชื่อมปลายทั้งสอง รูปร่างจึงเปลี่ยน
+3. แนะนำให้คง AUDIT และ purge ไว้ที่ปิด เพราะการซ่อมฐานข้อมูลและล้างนิยามมีผลกว้างกว่าเฉพาะรายการที่เลือก กด **Repair copy** รอ **Saved** แล้วดูชื่อไฟล์จริงใน F2 สำเนาลงท้ายด้วย `_REPAIRED.dwg` หรือมีเลขกำกับเมื่อชื่อซ้ำ
+4. เปิดสำเนาตรวจ Zoom Extents กริด ระยะและรายละเอียดสำคัญ ดูรายการคงเหลือและกรอบที่อ่านไม่ได้ใน F2 ถ้าหยุดก่อน Saved ให้ปิดโดยไม่บันทึกและทิ้งสำเนาที่สร้างค้างไว้ ขนาดไฟล์อาจไม่ลดแม้ขอบเขตเล็กลง
 
-Use the resulting copy only after Saved. If stopped, discard that output and close without saving. The initial Save As may leave a sibling file. Never overwrite the authoring set. A pending-edit message requires saving or discarding unsaved changes first. CADRELINK is optional. Use native XREF when references are shared or nested. Preserve the relative folder structure and confirm the resolved path.
+## 2. เมื่อต้องชี้แบบหลักไปยังสำเนาที่ซ่อมแล้ว
 
-Record the final source span, original integrity, reopened copy, host reference transform, intended geometry and Revit result. Pass requires the marked stray groups gone, no new unwanted extent, grid and required details retained, correct coordination and a usable link. Keep any failure stage and F2 text private.
+ปิดสำเนา Source เปิดสำเนา Host เลือกไฟล์ใน **XREF** เปลี่ยน Path ไปยังไฟล์ที่เพิ่งตรวจ กด Reload ตรวจเส้นทางที่พบจริงและบันทึก หากซ้อนหลายชั้นให้ตรวจว่าแบบใดเป็นเจ้าของการอ้างอิงและใช้สำเนาของชุดนั้น รักษาโครงสร้างโฟลเดอร์ ตรวจทุกตำแหน่งที่ใช้นิยามเดียวกัน
+
+**ทางเลือก CADRELINK** ยังไม่มีผลยืนยัน native สำหรับรุ่นแก้ไข ใช้เฉพาะ Xref โดยตรงที่วางครั้งเดียว เปิด Host ที่บันทึกแล้ว โหลด LSP เรียก `CADRELINK` คลิก Xref ใน Model เลือก DWG ใหม่ ตรวจชื่อแล้วตอบ Yes คำสั่งสร้าง `_REVIT.dwg` และใช้เส้นทางเต็ม ตรวจใหม่เมื่อย้ายไฟล์ ข้ามขั้นนี้ถ้าใช้ XREF แล้ว
+
+## 3. ตรวจใน Revit
+
+Link CAD ด้วยไฟล์หลักที่ตรวจแล้ว คงหน่วย ตำแหน่ง และมุมมองเดิม เปรียบเทียบกริด แนวอาคาร และระยะที่ทราบค่า อย่าย้ายแบบไปจุดกำเนิดเพียงเพื่อให้มองเห็น
+
+## กรณีทดสอบเดิมของ MS-2
+
+การตรวจ Xref_L1.dwg และสามบริเวณที่วงไว้เป็นข้อมูลของชุดทดสอบเฉพาะ ผลจริงมาจากการซ่อมสองรอบ ไม่กำหนดจำนวนที่ต้องลบสำหรับแบบอื่น ดู [ผลและข้อจำกัด](STATUS.md) และ [บันทึกวิศวกรรม](CAD-Toolkit-MS2-Correction-Report.md)
+
+[คู่มือทั้งหมด](README.md)

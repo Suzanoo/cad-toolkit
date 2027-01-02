@@ -127,3 +127,12 @@ venv/
 !.env.example
 *.local
 secrets/
+
+# Private DWG decoder and replay data, including nested workspaces
+private-db.json
+private-replay.json
+private-*.json
+private-*.jsonl
+private-*.json.gz
+private-diagnostics/
+private-replay/

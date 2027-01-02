@@ -1,11 +1,8 @@
-# CAD Toolkit | 1 January 2027
+# CAD Toolkit | Accepted baseline
 
-Remote main verified at 04e89a91e1a997ca85593be1428ad7b4c795cd2c. MS-1 Correction retains PO native usage PASS. Git integration pending. CADCLEAN and the contract are unchanged.
+MS-1 and MS-2 were accepted, integrated and closed. The accepted runtime baseline is `6f1a1baa2cbd152a31893438107f3f4101cebc71` at `cad-clean-repair-ms2-stable`. Windows regression, Git integration, remote verification and runtime identity checks passed as recorded by the PO and Coordinator.
 
-MS-2 original repair PARTIAL in AutoCAD. Source saved with reduced Y and unchanged X. Original CADRELINK failed. Native XREF path change worked and Revit improved with three marked areas outstanding. The focused correction is submitted with offline checks complete. New AutoCAD and Revit acceptance pending. No acceptance, Git write or milestone closure inferred. Retain LayoutPDF.lsp and unrelated work.
-
-See [current report](CAD-Toolkit-MS2-Correction-Report.md) and [quick start](REPAIR.md).
-
+DOC-1 covers documentation, archive paths and private diagnostic exclusions. It does not extend native acceptance to other workflows, FONTFIX, GET_NE or TABLE_NE. Contract adoption remains a separate PO decision. See the [documentation index](README.md).
 
 ## Final PO Acceptance - 2027-01-01
 
@@ -43,3 +40,13 @@ Revit usage accepted by PO.
 - PO usage approval does not convert unperformed tests into PASS.
 - Engineering Contract remains proposed pending separate adoption.
 - Git integration does not expand the accepted implementation scope.
+
+## Historical submission state
+
+The notes below predate integration. Pending items refer to that submission date. The final results above govern current usage.
+
+Remote main verified at 04e89a91e1a997ca85593be1428ad7b4c795cd2c. MS-1 Correction retains PO native usage PASS. Git integration pending. CADCLEAN and the contract are unchanged.
+
+MS-2 original repair PARTIAL in AutoCAD. Source saved with reduced Y and unchanged X. Original CADRELINK failed. Native XREF path change worked and Revit improved with three marked areas outstanding. The focused correction is submitted with offline checks complete. New AutoCAD and Revit acceptance pending. No acceptance, Git write or milestone closure inferred. Retain LayoutPDF.lsp and unrelated work.
+
+See [submitted report](CAD-Toolkit-MS2-Correction-Report.md) and [quick start](REPAIR.md).

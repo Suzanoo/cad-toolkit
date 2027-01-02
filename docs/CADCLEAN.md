@@ -33,3 +33,11 @@ Compare visible geometry, layers, units, grids, elevations and references after 
 - เมื่อเลือกวัตถุซ้อน กด Show owner เพื่อกลับไปเลือก Block ชั้นบน ระบบจะล้างตัวกรอง ตรวจด้วย Locate อีกครั้งก่อนลบ การลบจะทำให้ทั้งก้อนหายจากตำแหน่งนั้น ถ้าต้องการเอาออกเพียงเส้นเดียวให้ตอบ No
 - CHECK-CONTENTS warns about the entire placement. Its children may be hidden, protected or referenced. Children cannot be erased from a shared definition here. For one changed instance, create a unique definition and replace only that instance separately in AutoCAD. Editing the original shared definition can change all placements.
 - For a locked, hidden or flagged target inspect its properties and dependencies first. Resolve missing references in the XREF palette. If full disconnection is intended, review all placements, layouts and dependent layers in the copy before using native Detach separately. Unload only suppresses a reference until reloaded. Never edit a source DWG as a shortcut.
+
+## ตัวอย่างตัดสินใจก่อนกด Remove one
+
+สมมติว่าประตูสองบานใช้ Block เดียวกัน และรายการที่เลือกเป็นเส้นในบานที่สอง กด **Show owner → Locate** แล้ว Enter กลับมา ตรวจชื่อและตำแหน่งอีกครั้ง ถ้าต้องการลบทั้งบานที่สองจึงกด **Remove one** และยืนยัน หากต้องเก็บบานไว้ให้ตอบ No การแก้เส้นในนิยามร่วมอาจกระทบทั้งสองบาน
+
+กรณี Xref ที่ลบได้ คำสั่งลบตำแหน่งเดียวในสำเนา ใช้ [คู่มือเปลี่ยนไฟล์อ้างอิง](REPAIR.md) หากต้องการเก็บตำแหน่งแต่เปลี่ยนไฟล์ต้นทาง
+
+[คู่มือทั้งหมด](README.md)

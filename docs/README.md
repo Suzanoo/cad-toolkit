@@ -1,14 +1,24 @@
-# CAD Toolkit documentation
+# คู่มือ CAD Toolkit
 
-- [Current correction report, coverage and native preparation](CAD-Toolkit-MS2-Correction-Report.md).
-- [Historical MS-2 repair candidate](CAD-Toolkit-MS2-Repair-Report.md).
-- [MS-2 quick start and native acceptance](REPAIR.md).
-- [Engineering contract, work compact and workflow](ENGINEERING.md) — proposed.
-- [Status and acceptance boundaries](STATUS.md).
-- [CADCLEAN installation and operating guide](CADCLEAN.md).
-- [Historical MS-1 correction](CAD-Toolkit-MS1-Correction-Report.md).
-- [Historical MS-1 implementation and verification](CAD-Toolkit-MS1-Report.md).
-- [MS-1 native checklist](NATIVE.md).
-- [Historical investigation](investigations/CAD-CLEAN-INVESTIGATION.md).
+[เริ่มใช้และเลือกคำสั่ง](../README.md)
 
-Keep this index current when behavior changes. Preserve historical results and supersede decisions explicitly. The current MS-1 authorization includes selective removal and does not require a work boundary or control points. Earlier read-only recommendations remain historical.
+| งาน | คู่มือ |
+|---|---|
+| แก้ฟอนต์ทั้ง Style | [FONTFIX](FONTFIX.md) |
+| ปักจุดและสร้างตาราง | [GET_NE และ TABLE_NE](SURVEY.md) |
+| ค้นหา แสดง และลบตำแหน่งที่เลือก | [CADCLEAN](CADCLEAN.md) |
+| ซ่อมขอบเขตและเปลี่ยนไฟล์อ้างอิง | [CADREPAIR และ CADRELINK](REPAIR.md) |
+
+## สถานะและการตรวจสอบ
+
+- [ผลรับงานและข้อจำกัดปัจจุบัน](STATUS.md) ใช้หน้านี้เมื่อสถานะในรายงานเก่าแตกต่างกัน
+- [Engineering Contract และ Work Compact](ENGINEERING.md) ยังเป็นข้อเสนอ
+- [วิธีตรวจและหลักฐาน](../tests/README.md) · [รายการทดสอบ MS-1 ใน AutoCAD](NATIVE.md)
+
+## ประวัติเรียงตามการพัฒนา
+
+1. [การศึกษา DWG](investigations/CAD-CLEAN-INVESTIGATION.md) ข้อเสนออ่านอย่างเดียวในระยะแรกถูกแทนที่ด้วยการเลือกและยืนยันการลบในสำเนา ไม่ต้องกำหนดขอบเขตงานหรือจุดควบคุม
+2. MS-1 · [ฉบับแรก](CAD-Toolkit-MS1-Report.md) → [แก้ไข CADCLEAN](CAD-Toolkit-MS1-Correction-Report.md)
+3. MS-2 · [ฉบับแรก](CAD-Toolkit-MS2-Repair-Report.md) → [แก้ไข CADREPAIR และ CADRELINK](CAD-Toolkit-MS2-Correction-Report.md)
+
+ชื่อ `archieve/` ในรายงาน MS-1 และการศึกษาเดิมหมายถึง [archive/](../archive/README.md) ในโครงสร้างปัจจุบัน เก็บรายงานตามวันที่ส่งไว้เพื่อให้ตรวจย้อนกลับได้ ปรับสารบัญ คู่มือ และสถานะพร้อมกันเมื่อมีการเปลี่ยนพฤติกรรม

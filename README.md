@@ -1,71 +1,28 @@
-# 🧰 CAD Toolkit
+# CAD Toolkit
 
-A lightweight collection of practical AutoCAD tools for everyday engineering and CAD workflows.
+แก้ฟอนต์ จดพิกัด ทำตาราง และเตรียม DWG สำหรับ Revit ด้วยคำสั่งใน AutoCAD
 
-The project focuses on small tools that solve real drafting problems with minimal setup:
+## เริ่มใช้งาน
 
-> **Load → Run command → Get the job done**
+1. เลือก **Code → Download ZIP** ใน GitHub แล้วแตกไฟล์ไปยังโฟลเดอร์ที่เชื่อถือได้
+2. เปิดแบบใน AutoCAD บันทึกงานค้าง **งานฟอนต์และพิกัดแก้แบบที่เปิดอยู่** ให้ทำสำเนาก่อน
+3. พิมพ์ `APPLOAD` เลือกไฟล์จากโฟลเดอร์หลัก กด **Load** ปิดหน้าต่าง แล้วพิมพ์คำสั่งตามตาราง
 
-Most tools are currently written in AutoLISP and can be loaded directly with AutoCAD `APPLOAD`.
+| เลือกงาน | ไฟล์ที่โหลด | คำสั่ง |
+|---|---|---|
+| [แก้ฟอนต์ผิดทั้ง Text Style](docs/FONTFIX.md) | FONT_DOCTOR.lsp | `FONTFIX` |
+| [ปักจุดพร้อมเลขและพิกัด N/E](docs/SURVEY.md) | GET_NE.lsp | `GET_NE` |
+| [สร้างตารางจากจุดที่ปัก](docs/SURVEY.md) | TABLE_NE.lsp | `TABLE_NE` |
+| [หาวัตถุซ่อน ตรวจ Block และเลือกเอาออก](docs/CADCLEAN.md) | CADCLEAN.lsp | `CADCLEAN` |
+| [แก้แบบที่ Zoom Extents แล้วอาคารเล็กผิดปกติ](docs/REPAIR.md) | CADREPAIR.lsp | `CADREPAIR` |
+| [เปลี่ยนไฟล์ Xref ที่วางตรงครั้งเดียวในแบบหลัก](docs/REPAIR.md) | CADREPAIR.lsp | `CADRELINK` |
 
----
+หากขึ้น **Unknown command** ให้โหลดไฟล์ในแบบที่กำลังใช้ แล้วพิมพ์ชื่อในคอลัมน์คำสั่ง
 
-## ✨ Tools
+## ก่อนนำเข้า Revit
 
-### 🔤 Font Doctor
+ใช้ AutoCAD รุ่นเต็มบน Windows เปิดแบบที่บันทึกแล้วในแท็บ Model เลือก **CADCLEAN** เมื่อต้องการดูตำแหน่งก่อนลบ หรือ **CADREPAIR** สำหรับตรวจขอบเขตแบบหน่วยมิลลิเมตร ตรวจรายการที่เลือกไว้ก่อนสร้างสำเนา
 
-**File:** `FONT_DOCTOR.lsp`  
-**Command:** `FONTFIX`
+ถ้าปัญหาอยู่ในไฟล์อ้างอิง ให้ซ่อมไฟล์นั้น แล้วใช้ **XREF → เปลี่ยน Path → Reload** ในสำเนาแบบหลัก แนะนำวิธีนี้ก่อน CADRELINK ซึ่งยังไม่มีผลยืนยันการใช้งานจริง ตรวจกริด หน่วย และตำแหน่งก่อน Link CAD
 
-Finds suspicious AutoCAD text styles and helps replace missing or problematic fonts.
-
-Features:
-
-- 🔎 Scans drawing text styles
-- ⚠️ Detects missing or suspicious fonts
-- 📊 Shows affected object counts
-- 💡 Suggests replacement fonts
-- 🔄 Provides alternative font choices
-- 📂 Allows manual font selection
-- 🛡️ Keeps the original style when no change is required
-
-### 📍 Get N/E Coordinates
-
-**File:** `GET_NE.lsp`  
-**Command:** `GET_NE`
-
-Pick points directly in AutoCAD and record their survey coordinates.
-
-Coordinate convention:
-
-- **X = Easting (E)**
-- **Y = Northing (N)**
-
-The tool creates persistent `NE_POINT_MARKER` objects containing:
-
-- Point number
-- Northing
-- Easting
-
-Coordinate data is stored as AutoCAD XData using:
-
-```text
-SURVEY_NE_DATA
-
-## DWG Cleanup and Revit Preparation
-
-- **CADCLEAN** - Inspect, reveal, locate and selectively remove unwanted drawing objects.
-- **CADREPAIR** - Targeted extents repair and geometry correction on a separate DWG copy.
-- **CADRELINK** - Optional Xref replacement helper; native XREF management is preferred.
-
-Load the relevant LSP using APPLOAD and run its command.
-
-Documentation:
-
-- [CADCLEAN Guide](docs/CADCLEAN.md)
-- [CADREPAIR Guide](docs/REPAIR.md)
-- [Geometry Coverage and Revit Preparation](docs/CAD-Toolkit-MS2-Correction-Report.md)
-- [Acceptance Status](docs/STATUS.md)
-- [Documentation Index](docs/README.md)
-
-MS-1 and MS-2 have passed PO native usage acceptance within the documented boundaries.
+[คู่มือทั้งหมด](docs/README.md)
